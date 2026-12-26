@@ -18,10 +18,7 @@ interface SecondaryOptions {
   acceptedValues?: string[];
 }
 
-export const magicNumbers: Rule = (
-  primaryOption: boolean,
-  secondaryOptions: SecondaryOptions = {},
-) => {
+export const magicNumbers: Rule = (primaryOption: boolean, secondaryOptions: SecondaryOptions = {}) => {
   return (root, result) => {
     const validOptions = validateOptions(
       result,
@@ -56,10 +53,7 @@ export const magicNumbers: Rule = (
       }
 
       // ignore values that are no numbers
-      const valueRegExp = RegExp(
-        /\d+\.?\d*(em|ex|%|px|cm|mm|in|pt|pc|ch|rem|vh|vw|vmin|vmax|ms|s|fr)?|\.\d+/,
-        'g',
-      );
+      const valueRegExp = RegExp(/\d+\.?\d*(em|ex|%|px|cm|mm|in|pt|pc|ch|rem|vh|vw|vmin|vmax|ms|s|fr)?|\.\d+/, 'g');
       if (!valueRegExp.test(value)) {
         return;
       }
@@ -77,8 +71,7 @@ export const magicNumbers: Rule = (
       values.forEach((val) => {
         // @ts-expect-error null value is handled correctly so we can ignore the TypeScript error here.
         const theNumber = val.match(/([\d.]+)/)[0];
-        const valOK =
-          acceptedValues.includes(val) || acceptedNumbers.includes(parseFloat(theNumber));
+        const valOK = acceptedValues.includes(val) || acceptedNumbers.includes(parseFloat(theNumber));
         accepted = accepted && valOK;
         if (!valOK) {
           failedValues.push(val);

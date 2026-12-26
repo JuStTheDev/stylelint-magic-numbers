@@ -109,13 +109,11 @@ testRule({
   reject: [
     {
       code: '.foo { color: $myColor; }',
-      message:
-        'Invalid option value "{"foo":"bar"}" for rule "magic-numbers/magic-colors"',
+      message: 'Invalid option value "{"foo":"bar"}" for rule "magic-numbers/magic-colors"',
     },
     {
       code: '.foo { color: #000; }',
-      message:
-        'Invalid option value "{"foo":"bar"}" for rule "magic-numbers/magic-colors"',
+      message: 'Invalid option value "{"foo":"bar"}" for rule "magic-numbers/magic-colors"',
     },
   ],
 });
