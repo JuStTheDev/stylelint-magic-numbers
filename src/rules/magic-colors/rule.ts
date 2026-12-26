@@ -18,10 +18,7 @@ interface SecondaryOptions extends SeverityProps, FixProps {
   ignore?: (string | RegExp)[];
 }
 
-export const magicColors: Rule = (
-  primaryOption: boolean,
-  secondaryOptions: SecondaryOptions = {},
-) => {
+export const magicColors: Rule = (primaryOption: boolean, secondaryOptions: SecondaryOptions = {}) => {
   return (root, result) => {
     const validOptions = validateOptions(
       result,
