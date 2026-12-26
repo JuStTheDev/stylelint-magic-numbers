@@ -1,4 +1,4 @@
-import { getTestRule, type TestRule } from 'vitest-stylelint-utils';
+import { getTestRule, type TestRule } from './get-test-rule';
 
 import plugins from './src'; 
 
